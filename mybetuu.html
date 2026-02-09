@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Little Universe 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #1a1a1a, #000);
+            color: white;
+            overflow-x: hidden;
+            text-align: center;
+        }
+        .container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 40px;
+            color: #ff4d9d;
+            text-shadow: 0 0 20px #ff4d9d;
+            margin-bottom: 20px;
+        }
+        .music-box {
+            margin: 10px;
+            padding: 15px 30px;
+            border-radius: 30px;
+            background: #ff4d9d;
+            cursor: pointer;
+            box-shadow: 0 0 20px #ff4d9d;
+        }
+        #letter {
+            margin-top: 20px;
+            max-width: 500px;
+            height: 200px;
+            overflow-y: auto;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+        }
+        .enter-btn, .next-btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            background: #ff4d9d;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 0 20px #ff4d9d;
+        }
+        #page2 {
+            background: radial-gradient(circle at center, #1a001f, #000);
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        #scoreBoard, #timer {
+            font-size: 20px;
+            margin: 10px;
+            color: #ff4d9d;
+            text-shadow: 0 0 10px #ff4d9d;
+        }
+        @keyframes burst {
+            0% { transform: translateY(0) scale(0.5); }
+            100% { transform: translateY(-300px) scale(1.5); opacity: 0; }
+        }
+        video {
+            border-radius: 15px;
+            box-shadow: 0 0 30px #ff4d9d;
+            max-width: 90%;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="container">
+        <h1>🍫 To My Sweet Little Universe 💖</h1>
+        <div class="music-box" onclick="playSong(1)">🎵 Romantic Mood</div>
+        <div class="music-box" onclick="playSong(2)">🎶 Cute Mood</div>
+        <div class="music-box" onclick="playSong(3)">💞 Emotional</div>
+        <div id="letter">
+            Betuu...<br><br>
+            kuch nhi bas... <span style="color:#ff4d9d;">aapko yadd dilana tha li aaj ka din simple nhi hai</span>.<br><br>
+            aaj sirf <span style="color:#ff4d9d;">Chocolate Day</span> nahi...<br><br>
+            aaj woh din hai jab main aapko yaad dilana chahte ki meri life ki sabse <span style="color:#ff4d9d;">sweet cheez app ho</span>.<br><br>
+            aage badho kuch khass hai apke lie... aur feel karo nd haan har song mein mera pyarr<br><br><span style="color:#ff4d9d;">bas pyaar</span>. 🎵💕
+        </div>
+        <br>
+        <button class="enter-btn" onclick="goNext()">Enter Chocolate World 🍫</button>
+    </div>
+
+    <div id="page2" style="display:none; text-align:center; padding:20px;">
+        <h1 style="color:#ff4d9d;">🍫 Catch My Chocolates 💖</h1>
+        <div id="scoreBoard">Score: 0</div>
+        <div id="timer">Time Left: 20</div>
+        <div id="gameArea" style="position:relative; width:100%; height:70vh; overflow:hidden; margin-top:20px;"></div>
+        <div id="finalScreen" style="display:none; font-size:22px; color:#ff4d9d; margin-top:20px;">
+            You caught my chocolates 💕<br>
+            Now catch my heart too 💘 <br><br>
+            <button onclick="restartGame()" style="margin-top:20px; padding:10px 20px; border:none; border-radius:25px; background:#ff4d9d; color:white; cursor:pointer;">Play Again 💕</button>
+        </div>
+    </div>
+
+    <div id="page3" style="display:none; text-align:center; padding:40px;">
+        <h1 style="color:#ff4d9d;">💖 You Reached My Heart 💖</h1>
+        <p style="color:white; font-size:22px;">I have something very special for you...</p>
+        <button onclick="playVoiceNote()" class="music-box" style="margin-top:20px;">Play My Voice 💌</button>
+        <audio id="voiceNote"><source src="my-voice.m4a" type="audio/mp4"></audio>
+        <br><br>
+        <button onclick="goToPage4()" class="next-btn">Continue... ✨</button>
+    </div>
+
+    <div id="page4" style="display:none; text-align:center; padding:40px;">
+        <div id="photoReveal" style="opacity:0; transition:1s;">
+            <img src="himani1.jpeg" width="250" style="border-radius:20px;">
+            <br><br>
+            <img src="himani2.jpeg" width="250" style="border-radius:20px;">
+        </div>
+        <div id="loveLetter" style="opacity:0; transition:1s; margin-top:30px; font-size:22px; color:#ff4d9d;">
+            I Love You Betuu ❤️<br>
+            You are my forever...  
+            You are my safest place,  
+            my biggest smile,  
+            my sweetest dream. 💖
+        </div>
+        <div id="proposal" style="opacity:0; transition:1s; margin-top:40px; font-size:28px; color:white;">
+            💍 Will You Be Mine Forever? 💖
+            <br><br>
+            <button onclick="goToPage5()" style="padding:12px 25px; border:none; border-radius:25px; background:#ff4d9d; color:white; cursor:pointer; box-shadow:0 0 20px #ff4d9d;">YES 💖</button>
+        </div>
+    </div>
+
+    <div id="page5" style="display:none; text-align:center; padding:40px;">
+        <h1 style="color:#ff4d9d; font-family:'Great Vibes', cursive;">Himani...</h1>
+        <p style="color:white; font-size:22px;">Yeh sirf aapke liye hai... 💖</p>
+        <video id="specialVideo" width="320" controls>
+            <source src="himani-video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <br>
+        <p style="margin-top:30px; color:#ff4d9d; font-size:24px; font-family:'Great Vibes', cursive;">Forever Yours. ❤️</p>
+    </div>
+
+    <audio id="audioPlayer" preload="auto"></audio>
+    <audio id="gameMusic" loop><source src="romantic-game.mp3" type="audio/mp3"></audio>
+
+    <script>
+        const songs = { 1: "romantic.mp3", 2: "cute.mp3", 3: "emotional.mp3" };
+
+        function playSong(num) {
+            const player = document.getElementById("audioPlayer");
+            player.src = songs[num];
+            player.play();
+        }
+
+        function goNext() {
+            document.getElementById("page1").style.display = "none";
+            document.getElementById("page2").style.display = "block";
+            startGame();
+        }
+
+        let score = 0;
+        let timeLeft = 20;
+        let gameInterval;
+        let countdown;
+
+        function createChocolate() {
+            const gameArea = document.getElementById("gameArea");
+            const scoreBoard = document.getElementById("scoreBoard");
+            let choco = document.createElement("div");
+            choco.innerHTML = "🍫";
+            choco.style.position = "absolute";
+            choco.style.fontSize = "35px";
+            choco.style.left = Math.random() * 80 + "vw";
+            choco.style.top = "-50px";
+            gameArea.appendChild(choco);
+
+            let fall = setInterval(() => {
+                choco.style.top = (choco.offsetTop + 2) + "px";
+                if (choco.offsetTop > window.innerHeight) {
+                    clearInterval(fall);
+                    choco.remove();
+                }
+            }, 30);
+
+            choco.onclick = function() {
+                score++;
+                scoreBoard.innerText = "Score: " + score;
+                choco.remove();
+                clearInterval(fall);
+            }
+        }
+
+        function startGame() {
+            let music = document.getElementById("gameMusic");
+            music.volume = 0.6;
+            music.play().catch(() => {});
+            const timer = document.getElementById("timer");
+            const gameArea = document.getElementById("gameArea");
+            const finalScreen = document.getElementById("finalScreen");
+
+            gameInterval = setInterval(createChocolate, 1000);
+            countdown = setInterval(() => {
+                timeLeft--;
+                timer.innerText = "Time Left: " + timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    clearInterval(gameInterval);
+                    music.pause();
+                    music.currentTime = 0;
+                    gameArea.style.display = "none";
+                    finalScreen.style.display = "block";
+                    createHeartsBurst();
+                    setTimeout(() => { goToPage3(); }, 2000);
+                }
+            }, 1000);
+        }
+
+        function restartGame() {
+            score = 0; timeLeft = 20;
+            document.getElementById("scoreBoard").innerText = "Score: 0";
+            document.getElementById("timer").innerText = "Time Left: 20";
+            document.getElementById("gameArea").style.display = "block";
+            document.getElementById("finalScreen").style.display = "none";
+            startGame();
+        }
+
+        function goToPage3() {
+            document.getElementById("page2").style.display = "none";
+            document.getElementById("page3").style.display = "block";
+        }
+
+        function playVoiceNote() {
+            let voice = document.getElementById("voiceNote");
+            voice.play();
+        }
+
+        function createHeartsBurst() {
+            for (let i = 0; i < 20; i++) {
+                let heart = document.createElement("div");
+                heart.innerHTML = "💖";
+                heart.style.position = "fixed";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.top = "50vh";
+                heart.style.fontSize = "25px";
+                heart.style.animation = "burst 2s linear forwards";
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2000);
+            }
+        }
+
+        function goToPage4() {
+            document.getElementById("page3").style.display = "none";
+            document.getElementById("page4").style.display = "block";
+            setTimeout(() => { document.getElementById("photoReveal").style.opacity = "1"; }, 800);
+            setTimeout(() => { document.getElementById("loveLetter").style.opacity = "1"; }, 2000);
+            setTimeout(() => { document.getElementById("proposal").style.opacity = "1"; }, 3500);
+        }
+
+        function goToPage5() {
+            createHeartsBurst();
+            document.getElementById("page4").style.display = "none";
+            document.getElementById("page5").style.display = "block";
+            let vid = document.getElementById("specialVideo");
+            vid.play().catch(() => {});
+        }
+    </script>
+</body>
+</html>
